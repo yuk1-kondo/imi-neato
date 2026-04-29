@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>意味ねあと - AI連想ゲーム</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1f3af;</text></svg>" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Start Screen -->
+      <div id="screen-start" class="screen active">
+        <div class="title">意味ねあと</div>
+        <div class="subtitle">
+          Gemma 4 AIが判定する、言葉の連想ゲーム<br />
+          <span id="gpu-badge" class="gpu-badge wasm">WASM</span>
+        </div>
+        <div class="rules-box">
+          <h3>遊び方</h3>
+          <ol>
+            <li>お題の単語が表示されます</li>
+            <li>連想する言葉を入力してください</li>
+            <li>禁止ワード（似すぎている語）は使えません</li>
+            <li>Gemma 4が意味的な近さを判定！</li>
+            <li>10ラウンドの合計スコアを競います</li>
+          </ol>
+        </div>
+        <button id="btn-start" class="btn btn-primary">ゲームをはじめる</button>
+        <p class="loading-hint">※ 初回はGemma 4モデルのダウンロードが必要です（約2GB）</p>
+      </div>
+
+      <!-- Loading Screen -->
+      <div id="screen-loading" class="screen">
+        <div class="title" style="font-size:1.5rem;">意味ねあと</div>
+        <p class="loading-text">Gemma 4 モデルを準備中...</p>
+        <div class="progress-bar-outer">
+          <div id="progress-inner" class="progress-bar-inner"></div>
+        </div>
+        <p id="progress-text" class="loading-hint">0%</p>
+        <p class="loading-hint">初回のみモデルのダウンロードが必要です（約2GB）<br />2回目以降はキャッシュされます</p>
+      </div>
+
+      <!-- Game Screen -->
+      <div id="screen-game" class="screen">
+        <div class="game-header">
+          <span id="round-badge" class="round-badge">ラウンド 1 / 10</span>
+          <span id="timer-text" class="timer">20秒</span>
+        </div>
+        <div class="timer-bar-outer">
+          <div id="timer-bar-inner" class="timer-bar-inner"></div>
+        </div>
+        <div class="theme-card">
+          <div class="theme-label">お題</div>
+          <div id="theme-word" class="theme-word">海</div>
+          <div id="theme-category" class="theme-category">自然</div>
+          <span id="theme-difficulty" class="theme-difficulty easy">かんたん</span>
+        </div>
+        <div class="forbidden-section">
+          <div class="forbidden-label">禁止ワード</div>
+          <div id="forbidden-words" class="forbidden-words"></div>
+        </div>
+        <div class="input-section">
+          <input
+            id="word-input"
+            class="word-input"
+            type="text"
+            placeholder="連想する言葉を入力..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="submit-btn" class="btn btn-primary" style="width:auto;padding:14px 24px;">送信</button>
+        </div>
+        <div id="score-display" class="score-display">スコア: <span class="score-value">0</span></div>
+      </div>
+
+      <!-- Result Screen -->
+      <div id="screen-result" class="screen">
+        <div id="result-pair" class="result-pair">
+          <span class="word">「海」</span> &rarr; <span class="word">「塩」</span>
+        </div>
+        <div class="similarity-bar-outer">
+          <div id="sim-bar-inner" class="similarity-bar-inner"></div>
+        </div>
+        <div id="sim-label" class="similarity-label">72点</div>
+        <div id="sim-feedback" class="similarity-feedback">なかなか!</div>
+        <div id="ai-comment" class="ai-comment">海と塩は強い関連がありますね</div>
+        <div class="score-breakdown">
+          <div class="score-row">
+            <span class="label">AIスコア</span>
+            <span id="score-base" class="value">72 pt</span>
+          </div>
+          <div class="score-row">
+            <span class="label">タイムボーナス</span>
+            <span id="score-time" class="value positive">+12 pt</span>
+          </div>
+          <div class="score-row total">
+            <span class="label">このラウンド</span>
+            <span id="score-total" class="value">84 pt</span>
+          </div>
+        </div>
+        <button id="btn-next" class="btn btn-primary">次のラウンド</button>
+      </div>
+
+      <!-- Game Over Screen -->
+      <div id="screen-gameover" class="screen">
+        <div class="final-score-label">合計スコア</div>
+        <div id="final-score" class="final-score-value">840</div>
+        <div id="final-rank" class="final-rank">意味の天才</div>
+        <div id="round-history" class="round-history"></div>
+        <div class="btn-group">
+          <button id="btn-restart" class="btn btn-primary">もう一度遊ぶ</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
